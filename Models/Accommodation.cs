@@ -14,7 +14,8 @@ public class Accommodation
 
     [Required]
     [StringLength(30)]
-    public Accommodations AccommodationType { get; set; }
+    [RegularExpression("^Hotel | Vacation | Apartment | Guest House | Zimmer | Resort | Hostel$")]
+    public string AccommodationType { get; set; } = String.Empty;
 
     [Required]
     [StringLength(40)]
@@ -25,7 +26,9 @@ public class Accommodation
     public string Area { get; set; } = String.Empty;
 
     [Required]
-    public KashrutAuthorities KashrutAuthority { get; set; }
+    [StringLength(50)]
+    [RegularExpression("^(Eida Charedit | Rav Rubin | Rav Landau | Badatz Mehadrin | Local Kehillah)$")]
+    public string KashrutAuthority { get; set; } = string.Empty;
 
     [Required]
     [Range(0, 10000)]

@@ -1,4 +1,5 @@
-﻿namespace BeinHazmanimFinderAPI.Enums;
+﻿using System.Text.Json.Serialization;
+namespace BeinHazmanimFinderAPI.Enums;
 
 public enum Categories
 {

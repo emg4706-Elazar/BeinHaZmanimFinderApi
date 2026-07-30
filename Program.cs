@@ -1,11 +1,21 @@
+using BeinHazmanimFinderAPI.Repositories;
+using BeinHazmanimFinderAPI.Services;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Add Repositories as singleton
+builder.Services.AddSingleton<IAccommodationRepository, AccomodationRepository>();
+builder.Services.AddSingleton<IActivityPlaceRepository, ActivityPlaceRepository>();
+
+// Add services as Scoped
+builder.Services.AddScoped<IAccommodationService, AccommodationService>();
+builder.Services.AddScoped<IActivityPlaceService, ActivityPlaceService>();
 
 var app = builder.Build();
 

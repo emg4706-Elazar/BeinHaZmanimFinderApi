@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.Diagnostics.Contracts;
 using BeinHazmanimFinderAPI.Enums;
 
 namespace BeinHazmanimFinderAPI.Models;
@@ -10,7 +9,13 @@ public class ActivityPlace
     public int Id { get; set; }
 
     [Required]
-    public Categories Category { get; set; }
+    [StringLength(70)]
+    public string Name { get; set; } = String.Empty;
+
+    [Required]
+    [StringLength(35)]
+    [RegularExpression("^(Restaurant | Water Park | Nature Trail | Museum | Historical Site | Adventure Park | Boat Trip | Visitor Center | Children Activity)$")]
+    public string Category { get; set; } = string.Empty;
 
     [Required]
     [StringLength(40)]
@@ -21,7 +26,9 @@ public class ActivityPlace
     public string Area { get; set; } = String.Empty;
 
     [Required]
-    public TargetAudiences TargetAudience { get; set; }
+    [StringLength(30)]
+    [RegularExpression("^(Families | Children | Youth | Adults | Men | Women)$")]
+    public string TargetAudience { get; set; } = string.Empty;
 
     [Required]
     [Range(0, 1000)]

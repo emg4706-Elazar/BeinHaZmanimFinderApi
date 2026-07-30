@@ -1,6 +1,7 @@
-﻿
+﻿using System.Text.Json.Serialization;
 
 namespace BeinHazmanimFinderAPI.Enums;
+
 
 public enum Accommodations
 {
